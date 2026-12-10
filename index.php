@@ -5,9 +5,22 @@ $sumber = $_GET["sumber"] ?? "";
 $nilai = [];
 
 if ($sumber === "session") {
+
     $nilai = $_SESSION["form_data"] ?? [];
+
+} elseif ($sumber === "cookies") {
+
+    foreach (
+        ["nama", "no_kp", "email", "matrik", "program", "tarikh", "tujuan"]
+        as $key
+    ) {
+        $cookieName = "permohonan_" . $key;
+
+        if (isset($_COOKIE[$cookieName])) {
+            $nilai[$key] = $_COOKIE[$cookieName];
+        }
+    }
 }
-?>
 
 <!DOCTYPE html>
 <html lang="ms">
