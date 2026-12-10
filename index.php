@@ -16,9 +16,7 @@ elseif ($sumber === "cookies") {
     ) {
         $cookieName = "permohonan_" . $key;
 
-        if (isset($_COOKIE[$cookieName])) {
-            $nilai[$key] = $_COOKIE[$cookieName];
-        }
+        $nilai[$key] = $_COOKIE[$cookieName] ?? "";
     }
 }
 // Papar data MySQL
@@ -39,7 +37,10 @@ elseif ($sumber === "mysql") {
     }
 }
 // Data lama diutamakan jika ada ralat
-$nilai = array_merge($nilai, $old);
+// Data lama hanya digunakan jika terdapat ralat
+if (!empty($old)) {
+    $nilai = array_merge($nilai, $old);
+}
 // Padam ralat selepas dipaparkan
 unset($_SESSION["errors"]);
 unset($_SESSION["old"]);
