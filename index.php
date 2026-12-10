@@ -45,7 +45,5 @@ if (!empty($old)) {
 unset($_SESSION["errors"]);
 unset($_SESSION["old"]);
 
-
 require 'borang.view.php';
-
 ?>

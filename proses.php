@@ -53,7 +53,6 @@ if (!empty($ralat)) {
     header("Location: index.php");
     exit;
 }
-
 $_SESSION["form_data"] = $data;
 // Simpan Cookies selama 5 minit
 foreach ($data as $key => $value) {

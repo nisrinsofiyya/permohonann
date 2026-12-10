@@ -12,7 +12,6 @@
 </head>
 <body class="bg-light">
 <div class="container mt-4">
-
     <div class="text-end mb-3">
         <a href="index.php?sumber=session" class="btn btn-primary">Session</a>
         <a href="index.php?sumber=cookies" class="btn btn-primary">Cookies</a>
