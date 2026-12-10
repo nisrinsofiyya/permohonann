@@ -1,6 +1,6 @@
 <?php
 session_start();
-// Semak borang dihantar
+// Semak kaedah penghantaran
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: index.php");
     exit;
@@ -15,6 +15,44 @@ $data = [
     "tarikh" => trim($_POST["tarikh"] ?? ""),
     "tujuan" => trim($_POST["tujuan"] ?? "")
 ];
+// Sediakan ralat
+$ralat = [];
+// Validasi nama
+if ($data["nama"] === "") {
+    $ralat["nama"] = "Sila isi nama penuh.";
+}
+// Validasi nombor kad pengenalan
+if ($data["no_kp"] === "") {
+    $ralat["no_kp"] = "Sila isi nombor kad pengenalan.";
+} elseif (!preg_match("/^[0-9]{12}$/", $data["no_kp"])) {
+    $ralat["no_kp"] = "Nombor kad pengenalan mestilah 12 digit.";
+}
+// Validasi email
+if ($data["email"] === "") {
+    $ralat["email"] = "Sila isi alamat email.";
+} elseif (!filter_var($data["email"], FILTER_VALIDATE_EMAIL)) {
+    $ralat["email"] = "Alamat email tidak sah.";
+}
+// Validasi program
+if ($data["program"] === "") {
+    $ralat["program"] = "Sila isi program.";
+}
+// Validasi tarikh
+if ($data["tarikh"] === "") {
+    $ralat["tarikh"] = "Sila pilih tarikh.";
+}
+// Validasi tujuan
+if ($data["tujuan"] === "") {
+    $ralat["tujuan"] = "Sila isi tujuan permohonan.";
+}
+// Jika ada ralat
+if (!empty($ralat)) {
+    $_SESSION["errors"] = $ralat;
+    $_SESSION["old"] = $data;
+
+    header("Location: index.php");
+    exit;
+}
 // Simpan Session
 $_SESSION["form_data"] = $data;
 // Simpan Cookies selama 5 minit
@@ -26,7 +64,7 @@ foreach ($data as $key => $value) {
         "/"
     );
 }
-// Sambung ke MySQL
+// Sambungan MySQL
 $conn = new mysqli(
     "localhost",
     "root",
@@ -41,8 +79,8 @@ $conn->set_charset("utf8mb4");
 $check = $conn->query(
     "SELECT id FROM permohonan WHERE id = 1"
 );
-if ($check->num_rows > 0) {
-    // UPDATE rekod sedia ada
+if ($check->num_rows > 0) {  
+    // UPDATE rekod
     $stmt = $conn->prepare(
         "UPDATE permohonan SET
         nama = ?, no_kp = ?, email = ?, matrik = ?,
@@ -70,6 +108,10 @@ $stmt->bind_param(
 $stmt->execute();
 $stmt->close();
 $conn->close();
+// Padam ralat lama
+unset($_SESSION["errors"]);
+unset($_SESSION["old"]);
 // Kembali ke borang
 header("Location: index.php?sumber=session");
 exit;
+
