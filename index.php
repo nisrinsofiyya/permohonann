@@ -1,15 +1,14 @@
 <?php
 session_start();
 $sumber = $_GET["sumber"] ?? "";
-
 $nilai = [];
-
+// Papar data Session
 if ($sumber === "session") {
 
     $nilai = $_SESSION["form_data"] ?? [];
-
-} elseif ($sumber === "cookies") {
-
+}
+// Papar data Cookies
+elseif ($sumber === "cookies") {
     foreach (
         ["nama", "no_kp", "email", "matrik", "program", "tarikh", "tujuan"]
         as $key
@@ -20,7 +19,31 @@ if ($sumber === "session") {
             $nilai[$key] = $_COOKIE[$cookieName];
         }
     }
+
 }
+// Papar data MySQL
+elseif ($sumber === "mysql") {
+    $conn = new mysqli(
+        "localhost",
+        "root",
+        "",
+        "permohonan_db"
+    );
+    if (!$conn->connect_error) {
+
+        $conn->set_charset("utf8mb4");
+
+        $result = $conn->query(
+            "SELECT * FROM permohonan WHERE id = 1"
+        );
+
+        if ($result && $result->num_rows > 0) {
+            $nilai = $result->fetch_assoc();
+        }
+        $conn->close();
+    }
+}
+?>
 
 <!DOCTYPE html>
 <html lang="ms">
