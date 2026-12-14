@@ -38,7 +38,7 @@ elseif ($sumber === "mysql") {
 }
 // Data lama diutamakan jika ada ralat
 // Data lama hanya digunakan jika terdapat ralat
-if (!empty($old)) {
+if (!empty($old)) { 
     $nilai = array_merge($nilai, $old);
 }
 // Padam ralat selepas dipaparkan

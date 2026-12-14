@@ -21,16 +21,6 @@
     <h2 class="text-center mb-4">
         Borang Permohonan Cuti Sakit
     </h2>
-    <?php if (!empty($ralat)): ?>
-        <div class="alert alert-danger">
-            <strong>Sila betulkan kesalahan berikut:</strong>
-            <ul class="mb-0">
-                <?php foreach ($ralat as $mesej): ?>
-                    <li><?= htmlspecialchars($mesej) ?></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    <?php endif; ?>
     <form action="proses.php" method="POST" novalidate>
         <div class="mb-3">
             <label class="form-label">

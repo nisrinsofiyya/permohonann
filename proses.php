@@ -16,7 +16,7 @@ $data = [
     "tujuan" => trim($_POST["tujuan"] ?? "")
 ];
 // Sediakan ralat
-$ralat = [];
+$ralat = []; 
 // Validasi nama
 if ($data["nama"] === "") {
     $ralat["nama"] = "Sila isi nama penuh.";
